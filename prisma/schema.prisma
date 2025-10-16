@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model UserProfile {
+  id           String      @id @default(cuid())
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  email        String      @unique
+  displayName  String?
+  avatarUrl    String?
+  imageJobs    ImageJob[]
+  creditLedger CreditLedger?
+  subscription SubscriptionMetadata?
+  apiKeys      ApiKey[]
+}
+
+model ImageJob {
+  id           String                      @id @default(cuid())
+  createdAt    DateTime                    @default(now())
+  updatedAt    DateTime                    @updatedAt
+  userId       String
+  user         UserProfile                 @relation(fields: [userId], references: [id])
+  sourceUrl    String
+  outputUrl    String?
+  status       JobStatus                   @default(PENDING)
+  requestedAt  DateTime                    @default(now())
+  completedAt  DateTime?
+  metadata     Json?
+  transactions CreditLedgerTransaction[]   @relation("JobTransactions")
+}
+
+model CreditLedger {
+  id           String                     @id @default(cuid())
+  userId       String                     @unique
+  user         UserProfile                @relation(fields: [userId], references: [id])
+  balance      Int                        @default(0)
+  transactions CreditLedgerTransaction[]
+  createdAt    DateTime                   @default(now())
+  updatedAt    DateTime                   @updatedAt
+}
+
+model CreditLedgerTransaction {
+  id       String                     @id @default(cuid())
+  ledgerId String
+  ledger   CreditLedger               @relation(fields: [ledgerId], references: [id])
+  jobId    String?
+  job      ImageJob?                  @relation("JobTransactions", fields: [jobId], references: [id])
+  delta    Int
+  reason   String
+  metadata Json?
+  createdAt DateTime                  @default(now())
+}
+
+model SubscriptionMetadata {
+  id               String               @id @default(cuid())
+  userId           String               @unique
+  user             UserProfile          @relation(fields: [userId], references: [id])
+  provider         SubscriptionProvider
+  status           SubscriptionStatus
+  currentPlan      String?
+  currentPeriodEnd DateTime?
+  metadata         Json?
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+}
+
+model ApiKey {
+  id         String      @id @default(cuid())
+  userId     String
+  user       UserProfile @relation(fields: [userId], references: [id])
+  keyHash    String
+  label      String?
+  scopes     String[]
+  createdAt  DateTime    @default(now())
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+}
+
+enum JobStatus {
+  PENDING
+  PROCESSING
+  COMPLETE
+  FAILED
+}
+
+enum SubscriptionProvider {
+  STRIPE
+  LEMON_SQUEEZY
+  MANUAL
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  INACTIVE
+  TRIALING
+  CANCELED
+  PAST_DUE
+}
