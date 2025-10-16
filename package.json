@@ -1,0 +1,17 @@
+{
+  "name": "credit-accounting-service",
+  "version": "1.0.0",
+  "description": "Credit ledger and enforcement utilities for generation pipeline",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "credits",
+    "ledger",
+    "pipeline"
+  ],
+  "author": "",
+  "license": "MIT"
+}
