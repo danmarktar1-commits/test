@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="forestSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#143d0a" />
+      <stop offset="100%" stop-color="#87e074" />
+    </linearGradient>
+    <linearGradient id="sunRay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff6b7" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#ffce73" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#forestSky)" />
+  <circle cx="90" cy="110" r="55" fill="#ffe388" />
+  <rect x="0" y="270" width="400" height="130" fill="#1c5b23" />
+  <path d="M 40 280 L 70 200 L 100 280 Z" fill="#184a1c" />
+  <path d="M 80 300 L 110 210 L 140 300 Z" fill="#133b15" />
+  <path d="M 120 290 L 150 190 L 180 290 Z" fill="#1c5b23" />
+  <path d="M 220 290 L 250 180 L 280 290 Z" fill="#184a1f" />
+  <path d="M 260 300 L 290 190 L 320 300 Z" fill="#133b15" />
+  <path d="M 300 310 L 330 200 L 360 310 Z" fill="#195a22" />
+  <rect x="0" y="0" width="400" height="400" fill="url(#sunRay)" opacity="0.4" />
+</svg>

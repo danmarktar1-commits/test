@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="auroraGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b2845" />
+      <stop offset="50%" stop-color="#2d87c8" />
+      <stop offset="100%" stop-color="#7ef8d8" />
+    </linearGradient>
+    <radialGradient id="auroraGlow" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#a5ffdf" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#1b2845" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#auroraGradient)" />
+  <ellipse cx="200" cy="140" rx="220" ry="120" fill="url(#auroraGlow)" />
+  <path d="M 0 320 Q 80 260 160 320 T 320 320 T 480 320 V 400 H 0 Z" fill="#0c1323" opacity="0.9" />
+  <path d="M 0 330 Q 100 270 200 330 T 400 330 T 500 330 V 400 H 0 Z" fill="#141c33" opacity="0.9" />
+  <path d="M 0 350 Q 120 290 240 350 T 480 350 T 600 350 V 400 H 0 Z" fill="#1a2645" opacity="0.95" />
+</svg>

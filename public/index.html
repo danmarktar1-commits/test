@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative Studio Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="dashboard-header">
+        <div class="header-content">
+          <div>
+            <h1 class="dashboard-title">Creative Workspace</h1>
+            <p class="dashboard-subtitle">Monitor credits, review activity, and manage your generated media.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="refresh-dashboard" aria-label="Refresh dashboard data">
+              <span>Refresh</span>
+            </button>
+            <button class="btn btn-primary" aria-label="New generation job">
+              <span>New Job</span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="dashboard-main" id="dashboard-root" aria-live="polite">
+        <section class="section" id="summary-section">
+          <div class="section-header">
+            <h2>Plan &amp; credits</h2>
+          </div>
+          <div class="summary-grid" id="summary-grid"></div>
+        </section>
+        <section class="section" id="activity-section">
+          <div class="section-header stack">
+            <div>
+              <h2>Recent activity</h2>
+              <p class="section-subtitle">Stay up to date on processing jobs and credit usage.</p>
+            </div>
+            <div class="section-actions">
+              <button class="btn btn-text" id="activity-prev" disabled>Previous</button>
+              <button class="btn btn-text" id="activity-next" disabled>Next</button>
+            </div>
+          </div>
+          <div id="activity-table"></div>
+        </section>
+        <section class="section" id="gallery-section">
+          <div class="section-header stack">
+            <div>
+              <h2>Asset gallery</h2>
+              <p class="section-subtitle">Browse your uploaded and generated images.</p>
+            </div>
+            <div>
+              <label class="sr-only" for="gallery-page-size">Images per page</label>
+              <select id="gallery-page-size" class="select">
+                <option value="6">6</option>
+                <option value="9" selected>9</option>
+                <option value="12">12</option>
+              </select>
+            </div>
+          </div>
+          <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+          <div class="gallery-footer" id="gallery-footer">
+            <button class="btn btn-secondary" id="gallery-load-more">Load more</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal" id="history-modal" hidden role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+      <div class="modal-surface" role="document">
+        <header class="modal-header">
+          <h2 id="history-modal-title">Job history</h2>
+          <button class="btn btn-icon" id="history-modal-close" aria-label="Close job history">&times;</button>
+        </header>
+        <div class="modal-content" id="history-modal-content"></div>
+      </div>
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+    </div>
+
+    <template id="card-skeleton">
+      <div class="card skeleton">
+        <div class="skeleton-line w-50"></div>
+        <div class="skeleton-line w-30"></div>
+      </div>
+    </template>
+
+    <script type="module" src="/scripts/app.js"></script>
+  </body>
+</html>
